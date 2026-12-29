@@ -8,8 +8,9 @@ Uranium gives coding agents a workflow for making focused changes. The agent che
 | --- | --- |
 | By default across a repository | [Project instructions](#project-instructions) |
 | For selected tasks, or alongside existing project rules | [On-demand skill](#on-demand-skill) |
+| Evidence-driven workflow, testing, and design-pattern skills | [astack skills](#astack-skills) |
 
-Both options contain the same guidelines. Choose one per project to avoid loading them twice.
+Both `AGENTS.md` and `uranium-guidelines` contain the same guidelines. Choose one per project to avoid loading them twice.
 
 ## On-demand skill
 
@@ -28,6 +29,18 @@ Open a new agent session in the target project and look for `uranium-guidelines`
 a trailing newline. Reproduce it first, then add a regression test and
 report which checks passed.
 ```
+
+## astack skills
+
+This repository also vendors the five skills from [uranium89/astack](https://github.com/uranium89/astack) (synced from commit `79f5ccb`). Copy the folders into the same skills directory for your tool (`.agents/skills/` for Cursor and Google Antigravity, `.claude/skills/` for Claude Code). Keep all five folders side by side and preserve each `references/` directory because `astack` links to the other four skills.
+
+| Skill | Purpose |
+| --- | --- |
+| [`astack`](skills/astack/) | Phase loop (`Frame -> Recon -> Contract -> Design -> Build -> Verify`) with artifact gates |
+| [`codebase-truth`](skills/codebase-truth/) | Evidence order and recon recipe for establishing current behavior from code and tests |
+| [`test-confidence`](skills/test-confidence/) | Phase checks, confidence ladder, bug/refactor protocols, and verify report format |
+| [`test-types`](skills/test-types/) | 20-type test matrix, thresholds, and `TEST_PLAN.md` format |
+| [`design-patterns`](skills/design-patterns/) | Object and architecture pattern catalogs selected by smells and forces |
 
 ## Project instructions
 
